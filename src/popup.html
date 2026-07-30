@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShortThumb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      width: 240px;
+      background: #0f0f0f;
+      color: #f1f1f1;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #000;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #1e1e1e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background: #FF1F1F;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(255,31,31,0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg { width: 13px; height: 13px; }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-text span { color: #FF1F1F; }
+
+    .tagline {
+      font-size: 10.5px;
+      color: #777;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .body { padding: 14px 16px; }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .status-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .status-pill.active {
+      background: rgba(34,197,94,0.1);
+      color: #22C55E;
+      border: 1px solid rgba(34,197,94,0.2);
+    }
+
+    .status-pill.inactive {
+      background: #1a1a1a;
+      color: #555;
+      border: 1px solid #222;
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .active .status-dot { background: #22C55E; }
+    .inactive .status-dot { background: #444; }
+
+    .info-box {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #888;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .info-box strong {
+      color: #FF1F1F;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    .step-num {
+      width: 16px;
+      height: 16px;
+      background: #FF1F1F;
+      color: white;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .open-btn {
+      width: 100%;
+      height: 34px;
+      background: #FF1F1F;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+      letter-spacing: -0.1px;
+    }
+
+    .open-btn:hover { background: #FF4040; }
+
+    .footer {
+      padding: 8px 16px 12px;
+      font-size: 10px;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-icon">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="14" height="14" rx="2" stroke="white" stroke-width="1.5" fill="none"/>
+        <polygon points="6,4.5 12,8 6,11.5" fill="white"/>
+      </svg>
+    </div>
+    <div class="logo-text">Short<span>Thumb</span></div>
+    <div class="tagline">for Shorts</div>
+  </div>
+
+  <div class="body">
+    <div class="status-row">
+      <span class="status-label">Status</span>
+      <div class="status-pill inactive" id="status-pill">
+        <div class="status-dot"></div>
+        <span id="status-text">Not on Studio</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>ShortThumb</strong> adds a native-feeling frame picker directly inside <strong>YouTube Studio</strong> — the thing YouTube forgot to build for Shorts on PC.
+    </div>
+
+    <ul class="steps">
+      <li class="step"><div class="step-num">1</div><span>Open YouTube Studio and go to your Short</span></li>
+      <li class="step"><div class="step-num">2</div><span>ShortThumb appears below the thumbnail section</span></li>
+      <li class="step"><div class="step-num">3</div><span>Scrub the filmstrip, pick your frame, hit Set</span></li>
+    </ul>
+
+    <button class="open-btn" id="open-studio-btn">
+      Open YouTube Studio →
+    </button>
+  </div>
+
+  <div class="footer">ShortThumb · Made for creators</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

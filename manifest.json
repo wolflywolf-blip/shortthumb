@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "ShortThumb",
+  "version": "1.0.0",
+  "description": "Pick the perfect frame for your YouTube Shorts thumbnail — right inside YouTube Studio.",
+  "permissions": [
+    "identity",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://studio.youtube.com/*",
+    "https://www.googleapis.com/*",
+    "https://accounts.google.com/*"
+  ],
+  "oauth2": {
+    "client_id": "YOUR_CLIENT_ID_HERE.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/youtube.upload",
+      "https://www.googleapis.com/auth/youtube"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://studio.youtube.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/shortthumb.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "ShortThumb"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["src/*", "icons/*"],
+      "matches": ["https://studio.youtube.com/*"]
+    }
+  ]
+}
